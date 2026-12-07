@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Generated CSV files
+data/valid_rides.csv
+data/failed_rides.csv
+data/suggested_rides.csv
+data/closed_rides.csv

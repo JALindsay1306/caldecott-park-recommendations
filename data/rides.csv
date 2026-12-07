@@ -1,0 +1,9 @@
+id,name,wait,min_age,status,category
+1,Thunder Coaster,45,12,Open,Thrill
+2,River Rapids,20,8,Open,Water
+3,Sky Tower,-15,10,Open,Thrill
+4,Adventure Train,10,3,Closed,Family
+5,Pirate Ship,Unknown,8,Open,Thrill
+6,Giant Wheel,25,5,Open,Family
+7,Carousel,5,3,Open,Family
+8,Space Ride,15,10,Invalid,Thrill
