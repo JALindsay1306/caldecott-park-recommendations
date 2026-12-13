@@ -1,6 +1,7 @@
 from class_creator import create_rides
 from access_control import has_permission
 from database import read_rides, log_login_event, create_ride, update_ride
+from security_analysis import analyse_login_events
 import questionary
 
 def recommend_rides(account):
@@ -135,6 +136,7 @@ if __name__ == "__main__":
         "Average Wait Time by Category",
         "Create Ride" if has_permission(account, "create_ride") else None,
         "Update Ride" if has_permission(account, "update_ride") else None,
+        "Login Events Analysis" if has_permission(account, "view_security_reports") else None
     ]
     choices = [c for c in choices if c is not None]
 
@@ -151,5 +153,7 @@ if __name__ == "__main__":
         new_ride(account)
     elif action == "Update Ride":
         edit_ride(account)
+    elif action == "Login Events Analysis":
+        analyse_login_events(account)
     else:
         print("Selection cancelled.")

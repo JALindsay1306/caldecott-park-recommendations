@@ -107,3 +107,10 @@ def log_login_event(account: str, occured_at: datetime | None = None, outcome: s
             INSERT INTO login_events (account, time,outcome)
             VALUES (?, ?, ?)
         """, (account, dt.isoformat(), outcome))
+
+def read_login_events(account: str):
+    if not has_permission(account, "view_security_reports"):
+        raise PermissionError("User does not have permission to view login events")
+
+    with sqlite3.connect(DB_PATH) as conn:
+        return pd.read_sql_query("SELECT * FROM login_events", conn)
