@@ -1,10 +1,5 @@
 class Ride:
-    used_ids = set()
     def __init__(self, id, name, wait, min_age, status, category):
-        if id in self.used_ids:
-            raise ValueError("Duplicate ride ID found")
-        self.used_ids.add(id)
-
         try:
             if int(wait) < 0:
                 raise ValueError("Wait time cannot be negative")
@@ -42,18 +37,23 @@ def create_rides(df):
     rides = []
     valid_rides = []
     failed_rows = []
+    used_ids = set()
 
     for index, row in df.iterrows():
         try:
-            ride = Ride(
-            row["id"],
-            row["name"],
-            row["wait"],
-            row["min_age"],
-            row["status"],
-            row["category"]
-        )
+            if row["id"] in used_ids:
+                raise ValueError("Duplicate ride ID found")
 
+            ride = Ride(
+                row["id"],
+                row["name"],
+                row["wait"],
+                row["min_age"],
+                row["status"],
+                row["category"]
+            )
+
+            used_ids.add(row["id"])
             rides.append(ride)
         except ValueError as e:
             failed_row = row.to_dict()
